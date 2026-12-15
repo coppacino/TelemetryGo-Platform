@@ -14,11 +14,11 @@ func TestHealthCheckHandler(t *testing.T) {
 	healthCheckHandler(rr, req)
 
 	if rr.Code != http.StatusOK {
-		t.Errorf("Status code errato: ottenuto %v, atteso %v", rr.Code, http.StatusOK)
+		t.Errorf("Wrong status code: got %v, want %v", rr.Code, http.StatusOK)
 	}
 
 	expectedBody := `{"status": "ok"}`
 	if rr.Body.String() != expectedBody {
-		t.Errorf("Body errato: ottenuto %v, atteso %v", rr.Body.String(), expectedBody)
+		t.Errorf("Wrong body: got %v, want %v", rr.Body.String(), expectedBody)
 	}
 }

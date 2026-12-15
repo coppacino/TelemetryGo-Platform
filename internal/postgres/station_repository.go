@@ -39,7 +39,7 @@ func (r *StationRepository) GetByID(ctx context.Context, id string) (*domain.Sta
 	err := row.Scan(&s.ID, &s.Name, &s.Location, &s.CreatedAt, &s.UpdatedAt)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
-			// Ritorniamo il nostro errore personalizzato se il record non esiste
+			// Return our custom error if the record does not exist
 			return nil, ErrStationNotFound
 		}
 		return nil, err

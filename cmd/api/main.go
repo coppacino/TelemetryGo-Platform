@@ -10,7 +10,7 @@ func main() {
 
 	mux.HandleFunc("GET /health", healthCheckHandler)
 
-	log.Println("Server in ascolto sulla porta :8080...")
+	log.Println("Server listening on port :8080...")
 
 	err := http.ListenAndServe(":8080", mux)
 	if err != nil {
